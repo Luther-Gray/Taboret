@@ -1,27 +1,17 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Build
+/target
+**/*.rs.bk
 
-# AI Stuff
-INSTRUCT.md
+# Old app / docs
+/_OLD
+/INSTRUCT.md
+TECH_REPORT.md
+ROADMAP.md
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# Editor
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+*.swp
+*.swo

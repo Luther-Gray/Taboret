@@ -1,0 +1,72 @@
+[package]
+name = "taboret"
+version = "0.9.0"
+edition = "2024"
+rust-version = "1.97.1"
+description = "Taboret — a fast, native reference board for artists"
+license = "MIT"
+
+[dependencies]
+# Only the 2D/render/text/asset features this app actually uses. Bevy's default
+# feature set pulls in 3D, PBR, glTF, audio, scene, UI, and picking, which add
+# gigabytes of build artifacts for no benefit here.
+bevy = { version = "=0.20.1", default-features = false, features = [
+  "std",
+  "async_executor",
+  "multi_threaded",
+  "bevy_asset",
+  "bevy_log",
+  "reflect_auto_register",
+  "bevy_winit",
+  "default_font",
+  "system_font_discovery",
+  "x11",
+  "wayland",
+  "bevy_render",
+  "bevy_core_pipeline",
+  "bevy_camera",
+  "bevy_sprite",
+  "bevy_sprite_render",
+  "bevy_image",
+  "bevy_mesh",
+  "bevy_shader",
+  "bevy_material",
+  "bevy_text",
+  "bevy_window",
+  "bevy_color",
+] }
+bevy_egui = { version = "0.43.2", default-features = false, features = [
+  "manage_clipboard",
+  "open_url",
+  "default_fonts",
+  "render",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.18"
+ureq = { version = "2.12", features = ["tls"] }
+url = "2"
+# The `avif` feature only adds an encoder (ravif), not a decoder, so it was
+# pure build-time cost. Keep the formats we actually decode.
+image = { version = "0.25", features = ["png", "jpeg", "webp", "gif"] }
+gif = "0.14"
+gif-dispose = "6"
+arboard = { version = "3.7", features = ["image-data", "wayland-data-control"] }
+crossbeam-channel = "0.5"
+fastrand = "2"
+log = "0.4"
+
+[profile.dev]
+opt-level = 1
+# Debug info for this dependency graph is enormous (tens of GB of build
+# artifacts and 2 GB binaries). Keep dev builds lean.
+debug = 0
+incremental = false
+strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
